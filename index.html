@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesica Silva - UI/UX Designer</title>
+    <style>
+        /* === BASE STYLES === */
+        :root {
+            --bg-dark: #111;
+            --bg-light: #1a1a1a;
+            --text-light: #fff;
+            --accent: #e63946;
+            --font-body: Arial, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* === HEADER === */
+        header {
+            background: var(--bg-light);
+            padding: 20px 5%;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* === HERO SECTION === */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 80px 5%;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+            padding-bottom: 0;
+        }
+        
+        .hero-content {
+            flex: 1;
+        }
+        
+        .hero h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero h4 {
+          font-size: 1.5rem;
+          color: var(--accent);
+          
+        }
+        
+        .hero p {
+            margin-bottom: 30px;
+            max-width: 500px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .hero-img {
+            position: relative;
+            margin-top: -50px;
+            overflow: hidden;
+          
+        }
+        
+        .hero-img img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            
+        }
+        
+        .hero-img img {
+            margin-bottom: -1px;
+            filter: brightness(0.95) contrast(1.1);
+            position: relative;
+            z-index: 0;
+        }
+        .hero-img::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to bottom, transparent 0%, var(--bg-dark) 100%);
+            z-index: 1;
+        }
+        
+        .hero-img {
+            position: relative;
+            padding: 0.5px; /* Breathing room for blend */
+        }
+
+        .hero-img::before {
+           content: "";
+           position: absolute;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background: 
+        linear-gradient(to top, var(--bg-dark) 0%, transparent 15%),
+        linear-gradient(to bottom, var(--bg-dark) 0%, transparent 15%),
+        linear-gradient(to left, var(--bg-dark) 0%, transparent 15%),
+        linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
+           z-index: 1;
+           pointer-events: none;
+        }
+
+        .hero-img img {
+           width: 100%;
+           height: auto;
+           display: block;
+           position: relative;
+           z-index: 0;
+           filter: 
+           brightness(0.97) 
+           contrast(1.05) 
+           drop-shadow(0 0 2px rgba(0,0,0,0.3));
+        }
+        
+        /* === ABOUT SECTION === */
+        .about {
+            background: var(--bg-light);
+            padding: 80px 5%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .about-content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        /* SAFE CSS ADDITIONS (Won't conflict with existing styles) */
+.about-content-wrapper {
+    display: flex;
+    align-items: stretch;
+    min-height: 400px; /* Adjust as needed */
+}
+
+.about-img {
+    flex: 0 0 35%;
+    display: flex;
+    align-items: center;
+}
+
+.about-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-text-content {
+    flex: 0 0 65%;
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .about-content-wrapper {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .about-img {
+        flex: 0 0 auto;
+        height: 300px;
+        margin-bottom: 30px;
+    }
+    .about-text-content {
+        flex: 0 0 100%;
+        padding-left: 0;
+    }
+}
+        /* === FOOTER === */
+        footer {
+            background: var(--bg-dark);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .hero, .about-content {
+                flex-direction: column;
+            }
+            
+            .hero-img {
+                margin-top: 40px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">Romer <span>Rioja</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="Expertise.html">Expertise</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Hi There! I'm</h2>
+                <h4>DoctorApoL</h4>
+                <h1>Senior-Tech & FS-Dev</h1>
+                <p>Where Hardware Meets Code – Globally Tested, Locally Perfected</p>
+                <a href="#" class="btn">Download CV</a>
+            </div>
+            <div class="hero-img">
+                <img src="profile.jpg" alt="Romer S. Rioja" width="956" height="1190">
+            </div>
+        </section>
+        
+  <section class="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>Professional Profile - There Is All About Me</p>
+        </div>
+        
+        <div class="about-content-wrapper">
+            <div class="about-img">
+                <img src="second.jpg" alt="Romer Rioja">
+            </div>
+            <div class="about-text-content">
+                <!-- Your existing about text content goes here -->
+      <div class="about-content">
+                    <div class="about-text">
+                        <h3>I'm Romer aka Doctorapol</h3>
+                        <p>**I've spent 16 years at the forefront of mobile hardware & software repair** Performed precision microscopic reworks on 10,000+ devices. **Established and Developed training programs for next-gen technicians.**Worked and collaborated with well known companies local and abroad. **Specialized in hopeless cases. revivals others dismissed. </p>
+                        
+                        <p>Now I'm applying that **technical rigor to full-stack development**:  
+- Leveraging hardware knowledge to build **performance-optimized applications**  
+- Approaching debugging with **board-level diagnostic discipline**  
+- Committed to mastering **full-stack Developing** with the same intensity I brought to hardware.
+</p>
+<p>This isn't a career change - it's a strategic expansion.</p>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Romer S. Rioja. All rights reserved.</p>
+    </footer>
+</body>
+</html>

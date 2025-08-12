@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertise | Romer Rioja</title>
+    <style>
+        :root {
+            --bg-dark: #111;
+            --bg-light: #1a1a1a;
+            --text-light: #fff;
+            --accent: #e63946;
+            --font-body: Arial, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: var(--bg-light);
+            padding: 20px 5%;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .expertise-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .expertise-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .expertise-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            background: var(--bg-dark);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Romer <span>Rioja</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="expertise.html" class="active">Expertise</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-title">
+                <h2>My Expertise</h2>
+                <p>Technical Specializations</p>
+            </div>
+            
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>Microscopic Repairs</h3>
+                    <p>Precision board-level work under high magnification for complex hardware issues.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Technical Training</h3>
+                    <p>Developing comprehensive repair education programs for technicians.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Diagnostics</h3>
+                    <p>Advanced troubleshooting methodologies for hardware/software issues.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Quality Control</h3>
+                    <p>Implementing repair quality standards for corporate clients.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Romer S. Rioja. All rights reserved.</p>
+    </footer>
+</body>
+</html>
